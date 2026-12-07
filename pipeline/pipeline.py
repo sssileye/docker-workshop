@@ -1,9 +1,7 @@
-import sys 
-import panda as pd
-print('argumets', sys.argv)
+import sys
+import pandas as pd
 
-pd= pd.dataframe()
+df = pd.DataFrame({"A": [1, 2], "B": [3, 4]})
+print(df.head())
 
-month = int(sys.argv[1])
-
-#print('hello pipeline', month=)
+df.to_parquet(f"output_day_{sys.argv[1]}.parquet")
